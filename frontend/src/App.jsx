@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
-const API_URL = 'http://localhost:5000/api/applications'
+const API_URL = 'https://careertrack-aid1.onrender.com/api/applications'
 
 function App() {
   const [applications, setApplications] = useState([])
@@ -65,11 +65,11 @@ function App() {
       }
 
       if (editingId) {
-        setApplications(applications.map(app =>
-          app.id === editingId ? updatedApp : app
-        ))
+        setApplications(prev =>
+          prev.map(app => app.id === editingId ? updatedApp : app)
+        )
       } else {
-        setApplications([updatedApp, ...applications])
+        setApplications(prev => [updatedApp, ...prev])
       }
 
       setForm(emptyForm)
@@ -106,7 +106,7 @@ function App() {
 
       if (!response.ok) throw new Error('Could not delete application')
 
-      setApplications(applications.filter(app => app.id !== id))
+      setApplications(prev => prev.filter(app => app.id !== id))
     } catch (error) {
       setError(error.message)
     }
